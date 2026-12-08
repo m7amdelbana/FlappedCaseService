@@ -11,7 +11,12 @@ namespace FlipCaseService
     {
         public StringData FlipTheCase(StringData sd)
         {
-            sd.FlippedCaseString = null;
+            if (sd == null || sd.OriginalString == null)
+            {
+                throw new FaultException("OriginalString is required.");
+            }
+
+            sd.FlippedCaseString = string.Empty;
 
             foreach (char c in sd.OriginalString)
             {
